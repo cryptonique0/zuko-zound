@@ -1,0 +1,31 @@
+:root{--bg:#14110f;--panel:#201b18;--line:#3a322c;--ink:#f6efe6;--muted:#b7aa9c;--hot:#ff6a3d;--lime:#d7f55a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;color-scheme:dark}
+a{color:var(--lime)}
+header,main,footer{max-width:960px;margin:0 auto;padding:20px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{display:flex;gap:18px;flex-wrap:wrap}
+nav a,.brand{color:var(--ink);text-decoration:none}
+.brand{font-size:1.3rem}.brand b{color:var(--hot)}
+footer{border-top:1px solid var(--line);color:var(--muted);margin-top:60px}
+h1{font:800 clamp(2.2rem,8vw,4.2rem)/1.05 Georgia,serif;margin:.4em 0}
+main p{color:var(--muted);max-width:60ch}
+.narrow{max-width:520px}.narrow h1{font-size:2.2rem}
+.hero{padding:30px 0}
+.wave{display:flex;align-items:center;gap:4px;height:110px;margin-top:30px}
+.wave i{flex:1;background:var(--hot);border-radius:9px}
+.wave i:nth-child(3n){background:var(--lime)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));padding:0;list-style-position:inside}
+.steps li,.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.split{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.panel{display:grid;gap:14px}.panel h2{margin:0}
+label{display:grid;gap:5px}
+.check{display:flex;align-items:center;gap:8px}.check input{width:auto}
+input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}
+button,.button{background:var(--hot);color:#1a0b05;border:0;border-radius:99px;padding:12px 24px;font:700 1rem system-ui;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.item{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.column{flex-direction:column}.column p{margin:0}
+audio{width:100%}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
