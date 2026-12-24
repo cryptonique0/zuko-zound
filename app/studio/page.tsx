@@ -3,12 +3,14 @@ import { userClient } from "@/lib/supabase-server";
 import { createProject } from "./actions";
 import { logOut } from "../auth/actions";
 
-export default async function Studio() {
+export default async function Studio({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const { data: projects } = await (await userClient())
     .from("projects").select("id,name,format").order("created_at", { ascending: false });
   return (
     <main>
       <div className="row"><h1>Your studio</h1><form action={logOut}><button className="ghost">Log out</button></form></div>
+      {error && <p role="alert">Could not create the project (error {error}). Check the database setup.</p>}
       <div className="split">
         <form action={createProject} className="panel">
           <h2>New project</h2>

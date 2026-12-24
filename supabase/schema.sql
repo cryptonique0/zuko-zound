@@ -28,6 +28,11 @@ create policy "own projects" on public.projects for all to authenticated
 create policy "read own tracks" on public.tracks for select to authenticated
   using (user_id = auth.uid());
 
+-- Supabase no longer grants API access to new tables automatically.
+grant select, insert, update, delete on public.projects to authenticated;
+grant select on public.tracks to authenticated;
+grant select, insert, update, delete on public.projects, public.tracks to service_role;
+
 -- Count and insert in one locked step, so limits cannot be raced.
 create function public.reserve_track(p_user uuid, p_project uuid, p_prompt text,
   p_instrumental boolean, p_user_limit int, p_total_limit int)
