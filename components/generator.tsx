@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { artistName, GENRES, type Genre } from "@/lib/genres";
 
 type Track = { id: string; prompt: string };
 
@@ -8,6 +9,8 @@ export default function Generator({ projectId, tracks }: { projectId: string; tr
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [genre, setGenre] = useState<Genre>("reggae");
+  const [name, setName] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -18,7 +21,7 @@ export default function Generator({ projectId, tracks }: { projectId: string; tr
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId, prompt: form.get("prompt"), instrumental: form.has("instrumental") }),
+        body: JSON.stringify({ projectId, genre, prompt: form.get("prompt"), instrumental: form.has("instrumental") }),
       });
       const data = await res.json();
       if (!res.ok) setError(data.error);
@@ -33,8 +36,13 @@ export default function Generator({ projectId, tracks }: { projectId: string; tr
     <div className="split">
       <form onSubmit={submit} className="panel">
         <h2>Make a song</h2>
+        <label>Genre<select value={genre} onChange={(e) => { setGenre(e.target.value as Genre); setName(""); }}>
+          {Object.entries(GENRES).map(([key, g]) => <option key={key} value={key}>{g.label}</option>)}
+        </select></label>
+        <button type="button" className="ghost" onClick={() => setName(artistName(genre))}>Generate artist name</button>
+        {name && <p role="status">Artist name: <strong>{name}</strong></p>}
         <label>Describe it<textarea name="prompt" required minLength={5} maxLength={1000} rows={4}
-          placeholder="Warm Afrobeats track about leaving home, female vocal" /></label>
+          placeholder={GENRES[genre].example} /></label>
         <label className="check"><input type="checkbox" name="instrumental" /> Instrumental only</label>
         <button disabled={busy}>{busy ? "Starting…" : "Generate song"}</button>
         <p role="alert">{error}</p>
